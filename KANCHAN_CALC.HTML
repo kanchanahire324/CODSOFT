@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Kanchan Ahire | Calculator</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #111;
+      font-family: Arial, sans-serif;
+    }
+    .calculator {
+      background: teal;
+      padding: 20px;
+      border-radius: 10px;
+      width: 260px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      text-align: right;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+    button {
+      flex: 1;
+      margin: 2px;
+      padding: 15px;
+      font-size: 1rem;
+      background: #222;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #444;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" id="result" disabled>
+    
+    <div class="row">
+      <button onclick="clearResult()">C</button>
+      <button onclick="appendValue('+')">+</button>
+      <button onclick="appendValue('-')">-</button>
+      <button onclick="appendValue('*')">*</button>
+    </div>
+    <div class="row">
+      <button onclick="appendValue('/')">/</button>
+      <button onclick="calculate()">=</button>
+      <button onclick="appendValue('.')">.</button>
+      <button onclick="appendValue('1')">1</button>
+    </div>
+    <div class="row">
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+    </div>
+    <div class="row">
+      <button onclick="appendValue('6')">6</button>
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+    </div>
+    <div class="row">
+      <button onclick="appendValue('0')">0</button>
+    </div>
+  </div>
+
+  <script>
+    function appendValue(val) {
+      document.getElementById("result").value += val;
+    }
+    function clearResult() {
+      document.getElementById("result").value = "";
+    }
+    function calculate() {
+      try {
+        document.getElementById("result").value = eval(document.getElementById("result").value);
+      } catch {
+        document.getElementById("result").value = "Error";
+      }
+    }
+  </script>
+</body>
+</html>
